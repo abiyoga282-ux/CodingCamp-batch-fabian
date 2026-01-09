@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To do List</title>
+
+  <!-- tailwind cdn -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- css -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="min-h-screen flex items-center justify-center
+             bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900
+             text-white">
+
+  <div class="bg-slate-800/70 backdrop-blur-lg
+              p-6 rounded-2xl w-full max-w-xl
+              shadow-xl border border-white/10">
+
+    <h1 class="text-3xl font-extrabold text-center mb-6 tracking-wide">
+      To do List
+    </h1>
+
+    <!-- form -->
+    <form id="todoForm" class="flex gap-2 mb-4">
+      <input
+        type="text"
+        id="todoInput"
+        placeholder="Add to do..."
+        class="flex-1 px-3 py-2 rounded-lg bg-slate-700/80
+               focus:ring-2 focus:ring-indigo-500 outline-none transition"
+      />
+
+      <input
+        type="date"
+        id="dateInput"
+        class="px-3 py-2 rounded-lg bg-slate-700/80
+               focus:ring-2 focus:ring-indigo-500 outline-none"
+      />
+
+      <button
+        type="submit"
+        class="bg-indigo-500 px-4 py-2 rounded-lg
+               hover:bg-indigo-600 active:scale-95 transition font-bold">
+        +
+      </button>
+    </form>
+
+    <!-- tilter dan delete -->
+    <div class="flex justify-between mb-4">
+      <select id="filter"
+        class="bg-slate-700 px-3 py-2 rounded-lg
+               focus:ring-2 focus:ring-indigo-500">
+        <option value="all">All</option>
+        <option value="completed">Completed</option>
+        <option value="pending">Pending</option>
+      </select>
+
+      <button id="deleteAll"
+        class="bg-red-500 px-4 py-2 rounded-lg
+               hover:bg-red-600 active:scale-95 transition">
+        Delete All
+      </button>
+    </div>
+
+    <!-- table -->
+    <table class="w-full text-sm text-center border-collapse">
+      <thead class="bg-slate-700/80 text-indigo-300 uppercase text-xs">
+        <tr>
+          <th class="p-2">Task</th>
+          <th class="p-2">Due Date</th>
+          <th class="p-2">Status</th>
+          <th class="p-2">Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="todoList">
+        <tr>
+          <td colspan="4" class="p-4 text-slate-400">
+            No task found
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
